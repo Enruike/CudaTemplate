@@ -1,0 +1,24 @@
+NVCC      = nvcc
+CXXFLAGS  = -std=c++11
+TARGET    = test.x
+
+SRC = \
+    dynamic_Module_test.cpp \
+    dynamic_Module.cu \
+    static_Variables.cpp \
+    interaction_Potential.cpp \
+    file_Management.cpp
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(NVCC) $(CXXFLAGS) $(SRC) -o $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+run58: $(TARGET)
+	./$(TARGET) 0.58
+
+clean:
+	rm -f $(TARGET) *.o
